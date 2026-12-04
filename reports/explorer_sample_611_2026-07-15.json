@@ -1,0 +1,1085 @@
+{
+  "station_complex_id": "611",
+  "station_name": "Times Sq-42 St / Port Authority",
+  "target_day": "2026-07-15",
+  "issued_on": "2026-07-14",
+  "lag_days": 1,
+  "observed_through_cutoff": "2026-07-13",
+  "selected_method": "pooled_boosted_trees",
+  "fold_start": "2026-07-01",
+  "leakage_assertions_verified": 390528,
+  "holdout_locked": true,
+  "daily_summary": {
+    "scheduled_hours": 24,
+    "scored_hours": 24,
+    "total_actual_entries": 161117.0,
+    "total_predicted_entries": 164725.6,
+    "mae": 361.12,
+    "rmse": 545.67,
+    "wape": 0.053792,
+    "interval_scored_hours": 24,
+    "empirical_coverage": {
+      "p50": 0.5417,
+      "p80": 0.9583,
+      "p90": 0.9583
+    }
+  },
+  "hourly_profile": [
+    {
+      "hour": 0,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 1883.0,
+      "prediction": 2427.37,
+      "signed_error": -544.37,
+      "abs_error": 544.37,
+      "all_method_predictions": {
+        "seasonal_latest": 1996.0,
+        "seasonal_mean4": 2574.25,
+        "pooled_boosted_trees": 2427.37
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 2213.005,
+          "upper": 2584.216,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 1691.231
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 1781.301,
+          "upper": 2890.688,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 1302.173,
+          "upper": 3120.036,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 1,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 735.0,
+      "prediction": 1049.83,
+      "signed_error": -314.83,
+      "abs_error": 314.83,
+      "all_method_predictions": {
+        "seasonal_latest": 739.0,
+        "seasonal_mean4": 1120.75,
+        "pooled_boosted_trees": 1049.83
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 835.461,
+          "upper": 1206.673,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 773.057
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 403.758,
+          "upper": 1513.144,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 0.0,
+          "upper": 1742.492,
+          "width": 1742.492,
+          "covered": true,
+          "winkler_score": 1742.492
+        }
+      }
+    },
+    {
+      "hour": 2,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 332.0,
+      "prediction": 465.65,
+      "signed_error": -133.65,
+      "abs_error": 133.65,
+      "all_method_predictions": {
+        "seasonal_latest": 339.0,
+        "seasonal_mean4": 503.25,
+        "pooled_boosted_trees": 465.65
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 251.279,
+          "upper": 622.49,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 0.0,
+          "upper": 928.962,
+          "width": 928.962,
+          "covered": true,
+          "winkler_score": 928.962
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 0.0,
+          "upper": 1158.31,
+          "width": 1158.31,
+          "covered": true,
+          "winkler_score": 1158.31
+        }
+      }
+    },
+    {
+      "hour": 3,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 202.0,
+      "prediction": 274.15,
+      "signed_error": -72.15,
+      "abs_error": 72.15,
+      "all_method_predictions": {
+        "seasonal_latest": 229.0,
+        "seasonal_mean4": 271.0,
+        "pooled_boosted_trees": 274.15
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 59.786,
+          "upper": 430.997,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 0.0,
+          "upper": 737.469,
+          "width": 737.469,
+          "covered": true,
+          "winkler_score": 737.469
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 0.0,
+          "upper": 966.817,
+          "width": 966.817,
+          "covered": true,
+          "winkler_score": 966.817
+        }
+      }
+    },
+    {
+      "hour": 4,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 357.0,
+      "prediction": 401.98,
+      "signed_error": -44.98,
+      "abs_error": 44.98,
+      "all_method_predictions": {
+        "seasonal_latest": 363.0,
+        "seasonal_mean4": 395.5,
+        "pooled_boosted_trees": 401.98
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 187.611,
+          "upper": 558.822,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 0.0,
+          "upper": 865.294,
+          "width": 865.294,
+          "covered": true,
+          "winkler_score": 865.294
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 0.0,
+          "upper": 1094.642,
+          "width": 1094.642,
+          "covered": true,
+          "winkler_score": 1094.642
+        }
+      }
+    },
+    {
+      "hour": 5,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 2905.0,
+      "prediction": 2788.99,
+      "signed_error": 116.01,
+      "abs_error": 116.01,
+      "all_method_predictions": {
+        "seasonal_latest": 2900.0,
+        "seasonal_mean4": 2698.5,
+        "pooled_boosted_trees": 2788.99
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 2574.627,
+          "upper": 2945.838,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 2142.923,
+          "upper": 3252.31,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 1663.795,
+          "upper": 3481.658,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 6,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 6418.0,
+      "prediction": 6633.46,
+      "signed_error": -215.46,
+      "abs_error": 215.46,
+      "all_method_predictions": {
+        "seasonal_latest": 6494.0,
+        "seasonal_mean4": 6685.25,
+        "pooled_boosted_trees": 6633.46
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 6419.097,
+          "upper": 6790.308,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 375.598
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 5987.393,
+          "upper": 7096.78,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 5508.265,
+          "upper": 7326.128,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 7,
+      "day_type": "weekday",
+      "hour_band": "peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 10120.0,
+      "prediction": 9911.99,
+      "signed_error": 208.01,
+      "abs_error": 208.01,
+      "all_method_predictions": {
+        "seasonal_latest": 9676.0,
+        "seasonal_mean4": 10015.75,
+        "pooled_boosted_trees": 9911.99
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 9575.856,
+          "upper": 10666.331,
+          "width": 1090.474,
+          "covered": true,
+          "winkler_score": 1090.474
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 8955.089,
+          "upper": 11686.056,
+          "width": 2730.966,
+          "covered": true,
+          "winkler_score": 2730.966
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 7863.57,
+          "upper": 12711.735,
+          "width": 4848.164,
+          "covered": true,
+          "winkler_score": 4848.164
+        }
+      }
+    },
+    {
+      "hour": 8,
+      "day_type": "weekday",
+      "hour_band": "peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 13953.0,
+      "prediction": 13983.64,
+      "signed_error": -30.64,
+      "abs_error": 30.64,
+      "all_method_predictions": {
+        "seasonal_latest": 14229.0,
+        "seasonal_mean4": 13541.0,
+        "pooled_boosted_trees": 13983.64
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 13647.504,
+          "upper": 14737.978,
+          "width": 1090.474,
+          "covered": true,
+          "winkler_score": 1090.474
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 13026.737,
+          "upper": 15757.703,
+          "width": 2730.966,
+          "covered": true,
+          "winkler_score": 2730.966
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 11935.218,
+          "upper": 16783.383,
+          "width": 4848.164,
+          "covered": true,
+          "winkler_score": 4848.164
+        }
+      }
+    },
+    {
+      "hour": 9,
+      "day_type": "weekday",
+      "hour_band": "peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 10256.0,
+      "prediction": 10232.99,
+      "signed_error": 23.01,
+      "abs_error": 23.01,
+      "all_method_predictions": {
+        "seasonal_latest": 10325.0,
+        "seasonal_mean4": 10178.5,
+        "pooled_boosted_trees": 10232.99
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 9896.86,
+          "upper": 10987.334,
+          "width": 1090.474,
+          "covered": true,
+          "winkler_score": 1090.474
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 9276.093,
+          "upper": 12007.059,
+          "width": 2730.966,
+          "covered": true,
+          "winkler_score": 2730.966
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 8184.574,
+          "upper": 13032.738,
+          "width": 4848.164,
+          "covered": true,
+          "winkler_score": 4848.164
+        }
+      }
+    },
+    {
+      "hour": 10,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 6003.0,
+      "prediction": 6050.74,
+      "signed_error": -47.74,
+      "abs_error": 47.74,
+      "all_method_predictions": {
+        "seasonal_latest": 6222.0,
+        "seasonal_mean4": 5937.75,
+        "pooled_boosted_trees": 6050.74
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 5836.375,
+          "upper": 6207.586,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 5404.672,
+          "upper": 6514.058,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 4925.543,
+          "upper": 6743.406,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 11,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 5073.0,
+      "prediction": 5381.25,
+      "signed_error": -308.25,
+      "abs_error": 308.25,
+      "all_method_predictions": {
+        "seasonal_latest": 5187.0,
+        "seasonal_mean4": 5489.0,
+        "pooled_boosted_trees": 5381.25
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 5166.886,
+          "upper": 5538.098,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 746.757
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 4735.183,
+          "upper": 5844.569,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 4256.054,
+          "upper": 6073.917,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 12,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 5205.0,
+      "prediction": 5326.63,
+      "signed_error": -121.63,
+      "abs_error": 121.63,
+      "all_method_predictions": {
+        "seasonal_latest": 5251.0,
+        "seasonal_mean4": 5370.5,
+        "pooled_boosted_trees": 5326.63
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 5112.261,
+          "upper": 5483.473,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 4680.558,
+          "upper": 5789.944,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 4201.429,
+          "upper": 6019.292,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 13,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 5678.0,
+      "prediction": 5620.37,
+      "signed_error": 57.63,
+      "abs_error": 57.63,
+      "all_method_predictions": {
+        "seasonal_latest": 5502.0,
+        "seasonal_mean4": 5687.25,
+        "pooled_boosted_trees": 5620.37
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 5405.999,
+          "upper": 5777.21,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 4974.295,
+          "upper": 6083.682,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 4495.167,
+          "upper": 6313.03,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 14,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 6744.0,
+      "prediction": 6629.21,
+      "signed_error": 114.79,
+      "abs_error": 114.79,
+      "all_method_predictions": {
+        "seasonal_latest": 6451.0,
+        "seasonal_mean4": 6735.0,
+        "pooled_boosted_trees": 6629.21
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 6414.838,
+          "upper": 6786.049,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 5983.135,
+          "upper": 7092.521,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 5504.006,
+          "upper": 7321.869,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 15,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 7279.0,
+      "prediction": 7850.34,
+      "signed_error": -571.34,
+      "abs_error": 571.34,
+      "all_method_predictions": {
+        "seasonal_latest": 7728.0,
+        "seasonal_mean4": 7915.0,
+        "pooled_boosted_trees": 7850.34
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 7635.97,
+          "upper": 8007.181,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 1799.089
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 7204.266,
+          "upper": 8313.652,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 6725.137,
+          "upper": 8543.001,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 16,
+      "day_type": "weekday",
+      "hour_band": "peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 11413.0,
+      "prediction": 12103.5,
+      "signed_error": -690.5,
+      "abs_error": 690.5,
+      "all_method_predictions": {
+        "seasonal_latest": 12115.0,
+        "seasonal_mean4": 12115.0,
+        "pooled_boosted_trees": 12103.5
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 11767.362,
+          "upper": 12857.836,
+          "width": 1090.474,
+          "covered": false,
+          "winkler_score": 2507.922
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 11146.595,
+          "upper": 13877.561,
+          "width": 2730.966,
+          "covered": true,
+          "winkler_score": 2730.966
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 10055.076,
+          "upper": 14903.24,
+          "width": 4848.164,
+          "covered": true,
+          "winkler_score": 4848.164
+        }
+      }
+    },
+    {
+      "hour": 17,
+      "day_type": "weekday",
+      "hour_band": "peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 19302.0,
+      "prediction": 17855.56,
+      "signed_error": 1446.44,
+      "abs_error": 1446.44,
+      "all_method_predictions": {
+        "seasonal_latest": 17994.0,
+        "seasonal_mean4": 17470.5,
+        "pooled_boosted_trees": 17855.56
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 17519.429,
+          "upper": 18609.903,
+          "width": 1090.474,
+          "covered": false,
+          "winkler_score": 3858.861
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 16898.662,
+          "upper": 19629.628,
+          "width": 2730.966,
+          "covered": true,
+          "winkler_score": 2730.966
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 15807.143,
+          "upper": 20655.308,
+          "width": 4848.164,
+          "covered": true,
+          "winkler_score": 4848.164
+        }
+      }
+    },
+    {
+      "hour": 18,
+      "day_type": "weekday",
+      "hour_band": "peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 14073.0,
+      "prediction": 13578.75,
+      "signed_error": 494.25,
+      "abs_error": 494.25,
+      "all_method_predictions": {
+        "seasonal_latest": 13747.0,
+        "seasonal_mean4": 13430.75,
+        "pooled_boosted_trees": 13578.75
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 13242.622,
+          "upper": 14333.096,
+          "width": 1090.474,
+          "covered": true,
+          "winkler_score": 1090.474
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 12621.855,
+          "upper": 15352.821,
+          "width": 2730.966,
+          "covered": true,
+          "winkler_score": 2730.966
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 11530.336,
+          "upper": 16378.5,
+          "width": 4848.164,
+          "covered": true,
+          "winkler_score": 4848.164
+        }
+      }
+    },
+    {
+      "hour": 19,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 8290.0,
+      "prediction": 8221.01,
+      "signed_error": 68.99,
+      "abs_error": 68.99,
+      "all_method_predictions": {
+        "seasonal_latest": 7974.0,
+        "seasonal_mean4": 8334.75,
+        "pooled_boosted_trees": 8221.01
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 8006.644,
+          "upper": 8377.856,
+          "width": 371.211,
+          "covered": true,
+          "winkler_score": 371.211
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 7574.941,
+          "upper": 8684.327,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 7095.812,
+          "upper": 8913.676,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 20,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 6851.0,
+      "prediction": 7119.55,
+      "signed_error": -268.55,
+      "abs_error": 268.55,
+      "all_method_predictions": {
+        "seasonal_latest": 6611.0,
+        "seasonal_mean4": 7182.5,
+        "pooled_boosted_trees": 7119.55
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 6905.178,
+          "upper": 7276.389,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 587.922
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 6473.474,
+          "upper": 7582.861,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 5994.345,
+          "upper": 7812.209,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 21,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 7394.0,
+      "prediction": 7939.52,
+      "signed_error": -545.52,
+      "abs_error": 545.52,
+      "all_method_predictions": {
+        "seasonal_latest": 7235.0,
+        "seasonal_mean4": 8108.0,
+        "pooled_boosted_trees": 7939.52
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 7725.153,
+          "upper": 8096.364,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 1695.822
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 7293.449,
+          "upper": 8402.836,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 6814.32,
+          "upper": 8632.184,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    },
+    {
+      "hour": 22,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 6997.0,
+      "prediction": 8609.06,
+      "signed_error": -1612.06,
+      "abs_error": 1612.06,
+      "all_method_predictions": {
+        "seasonal_latest": 7685.0,
+        "seasonal_mean4": 8895.75,
+        "pooled_boosted_trees": 8609.06
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 8394.69,
+          "upper": 8765.901,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 5961.972
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 7962.987,
+          "upper": 9072.373,
+          "width": 1109.386,
+          "covered": false,
+          "winkler_score": 10769.252
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 7483.858,
+          "upper": 9301.721,
+          "width": 1817.863,
+          "covered": false,
+          "winkler_score": 11555.021
+        }
+      }
+    },
+    {
+      "hour": 23,
+      "day_type": "weekday",
+      "hour_band": "off_peak",
+      "status": "observed",
+      "scoreable": true,
+      "actual": 3654.0,
+      "prediction": 4270.06,
+      "signed_error": -616.06,
+      "abs_error": 616.06,
+      "all_method_predictions": {
+        "seasonal_latest": 3957.0,
+        "seasonal_mean4": 4411.5,
+        "pooled_boosted_trees": 4270.06
+      },
+      "oldest_source_date": null,
+      "newest_source_date": null,
+      "calibrated_intervals": {
+        "p50": {
+          "nominal": 0.5,
+          "lower": 4055.693,
+          "upper": 4426.904,
+          "width": 371.211,
+          "covered": false,
+          "winkler_score": 1977.982
+        },
+        "p80": {
+          "nominal": 0.8,
+          "lower": 3623.989,
+          "upper": 4733.376,
+          "width": 1109.386,
+          "covered": true,
+          "winkler_score": 1109.386
+        },
+        "p90": {
+          "nominal": 0.9,
+          "lower": 3144.86,
+          "upper": 4962.724,
+          "width": 1817.863,
+          "covered": true,
+          "winkler_score": 1817.863
+        }
+      }
+    }
+  ]
+}

@@ -221,3 +221,13 @@ python calibrate.py data/processed/model-development/predictions.parquet \
 
 - Because validation folds occur at 3-to-4-month intervals across changing seasonal volume regimes, empirical coverage on sparse preceding-fold residuals exhibits ~7–11 percentage points of under-coverage across all methods, while `pooled_boosted_trees` achieves the best (lowest) **Winkler proper interval score** across `p50`, `p80`, and `p90` at 1-day and 3-day lags due to smaller tail excursions.
 - [`reports/slice_error_walkthrough.json`](reports/slice_error_walkthrough.json) quantifies reporting-lag degradation (`lag 1 -> 3 -> 7 -> 14` days: `pooled_boosted_trees` MAE `+0.00`, `+2.69`, `+48.80`, `+73.41` entries/hour; WAPE `+0.00`, `+0.076`, `+1.374`, `+2.067` percentage points) and joint `(station_complex_id, day_type, hour_band)` error distributions across Union Square (`602`), Times Square (`611`), and Fulton Street (`628`).
+
+## Station/date forecast explorer
+
+```sh
+python explore.py data/processed/model-development/predictions.parquet \
+  --station 611 --date 2026-07-15 --lag 1 --method pooled_boosted_trees \
+  --output reports/explorer_sample_611_2026-07-15.json
+```
+
+`explore.py` (`test_explore.py`) renders a 24-hour station-day forecast profile comparing `pooled_boosted_trees`, `seasonal_latest`, and `seasonal_mean4` alongside past-residual calibrated `50%`, `80%`, and `90%` prediction intervals, verifying chronology cutoffs on every returned hour (`390,528` cutoff assertions) and refusing October 2026 holdout dates inside the development explorer. Sample output for Times Sq–42 St (`611`) on `2026-07-15` (`lag = 1 day`, `observed_through = 2026-07-13`, `MAE = 361.12`, `WAPE = 5.38%`, `p80`/`p90` empirical coverage `95.83%`) is saved in [`reports/explorer_sample_611_2026-07-15.json`](reports/explorer_sample_611_2026-07-15.json).
