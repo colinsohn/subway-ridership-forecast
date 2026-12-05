@@ -224,6 +224,11 @@ python calibrate.py data/processed/model-development/predictions.parquet \
 
 ## Station/date forecast explorer
 
+Daily error metrics exclude unscoreable hours. The explorer checks both source-date
+fields independently and rejects duplicate selected hours or dates outside declared
+validation months. Calibration and final holdout evaluation remain separate from
+this development-only JSON CLI.
+
 ```sh
 python explore.py data/processed/model-development/predictions.parquet \
   --station 611 --date 2026-07-15 --lag 1 --method pooled_boosted_trees \
