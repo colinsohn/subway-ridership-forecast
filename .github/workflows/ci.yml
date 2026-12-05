@@ -34,15 +34,21 @@ jobs:
           python -m py_compile \
             aggregate.py \
             backtest.py \
+            calibrate.py \
+            explore.py \
             features.py \
             forecast_window.py \
+            holdout.py \
             ingest.py \
             model.py \
             verify_backtest.py \
             test_aggregate.py \
             test_backtest.py \
+            test_calibrate.py \
+            test_explore.py \
             test_features.py \
             test_forecast_window.py \
+            test_holdout.py \
             test_ingest.py \
             test_model.py
 
@@ -61,7 +67,7 @@ jobs:
           assert len(cells) >= 8, 'expected complete notebook cells'
           code_cells = [c for c in cells if c.get('cell_type') == 'code']
           assert all(c.get('outputs') for c in code_cells), 'all code cells must have verified outputs'
-          for report_name in ('baseline_development.json', 'features_development.json', 'model_development.json'):
+          for report_name in ('baseline_development.json', 'features_development.json', 'model_development.json', 'calibration_development.json', 'slice_error_walkthrough.json', 'holdout_october_2026.json'):
               data = json.loads((Path('reports') / report_name).read_text())
               assert data.get('format_version') == 1, report_name
           print('Verified Colab notebook and report artifacts.')

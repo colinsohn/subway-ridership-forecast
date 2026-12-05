@@ -231,3 +231,49 @@ python explore.py data/processed/model-development/predictions.parquet \
 ```
 
 `explore.py` (`test_explore.py`) renders a 24-hour station-day forecast profile comparing `pooled_boosted_trees`, `seasonal_latest`, and `seasonal_mean4` alongside past-residual calibrated `50%`, `80%`, and `90%` prediction intervals, verifying chronology cutoffs on every returned hour (`390,528` cutoff assertions) and refusing October 2026 holdout dates inside the development explorer. Sample output for Times Sq–42 St (`611`) on `2026-07-15` (`lag = 1 day`, `observed_through = 2026-07-13`, `MAE = 361.12`, `WAPE = 5.38%`, `p80`/`p90` empirical coverage `95.83%`) is saved in [`reports/explorer_sample_611_2026-07-15.json`](reports/explorer_sample_611_2026-07-15.json).
+
+## One-shot October 2026 final holdout evaluation
+
+Opened on December 4, 2026 (after the pre-declared `holdout_release_pacific = 2026-12-02` gate in `study_config.json`) using a single-revision MTA snapshot spanning `2025-01-01` through `2026-10-31` (`442,453` raw fare/payment rows, `48,168` station-hour grid rows) with frozen hyperparameters from `model.py` and **zero post-hoc tuning on October 2026**:
+
+```sh
+python ingest.py download --start 2025-01-01 --end 2026-11-01 \
+  --stations 602 611 628 --page-size 50000 --max-rows 600000 \
+  --output data/raw/full-study-2025-01-01-2026-11-01
+python aggregate.py data/raw/full-study-2025-01-01-2026-11-01 \
+  --output data/processed/full-study-2025-01-01-2026-11-01
+python holdout.py data/processed/full-study-2025-01-01-2026-11-01 \
+  --output data/processed/holdout-october-2026 \
+  --report reports/holdout_october_2026.json
+```
+
+### Coverage audit & final holdout point accuracy ([`reports/holdout_october_2026.json`](reports/holdout_october_2026.json))
+
+- **Coverage audit**: Both September 2026 (`2,160 / 2,160` station-hours) and October 2026 (`2,232 / 2,232` station-hours across complexes `602`, `611`, `628`) achieved **100.0% observed coverage** (`0` missing hours, `0` DST transition days, `0` chronology violations).
+- **Point forecast accuracy across all `2,232` October 2026 station-hours per method/lag**:
+
+| Assumed lag (days) | Method | Scored hours | MAE | RMSE | WAPE |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | **`pooled_boosted_trees`** | 2,232 | **261.68** | **508.43** | **6.55%** |
+| 1 | `seasonal_mean4` | 2,232 | 283.59 | 532.66 | 7.10% |
+| 1 | `seasonal_latest` | 2,232 | 295.72 | 569.64 | 7.41% |
+| 3 | **`pooled_boosted_trees`** | 2,232 | **263.77** | **511.27** | **6.61%** |
+| 3 | `seasonal_mean4` | 2,232 | 283.59 | 532.66 | 7.10% |
+| 3 | `seasonal_latest` | 2,232 | 295.72 | 569.64 | 7.41% |
+| 7 | **`pooled_boosted_trees`** | 2,232 | **279.97** | **521.15** | **7.01%** |
+| 7 | `seasonal_mean4` | 2,232 | 306.22 | 554.60 | 7.67% |
+| 7 | `seasonal_latest` | 2,232 | 313.68 | 586.14 | 7.86% |
+| 14 | **`seasonal_latest`** | 2,232 | **306.88** | **570.12** | **7.69%** |
+| 14 | `pooled_boosted_trees` | 2,232 | 325.51 | 572.84 | 8.15% |
+| 14 | `seasonal_mean4` | 2,232 | 361.65 | 622.27 | 9.06% |
+
+### September-calibrated prediction intervals on October 2026 (`lag = 1 day`, `2,232` scored hours)
+
+| Method | p50 Empirical Coverage | p80 Empirical Coverage | p90 Empirical Coverage | p80 Mean Width | p90 Mean Width | p80 Winkler Score | p90 Winkler Score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`pooled_boosted_trees`** | **53.49%** | **83.47%** | **92.47%** | **1,013.69** | **1,546.13** | **1,664.06** | **2,307.48** |
+| `seasonal_mean4` | 52.91% | 83.29% | 92.20% | 1,099.61 | 1,602.04 | 1,734.92 | 2,346.76 |
+| `seasonal_latest` | 56.81% | 84.27% | 91.49% | 1,156.83 | 1,785.55 | 1,937.24 | 2,706.66 |
+
+- `pooled_boosted_trees` outperformed both seasonal baselines across MAE, RMSE, and WAPE at `1`, `3`, and `7`-day reporting lags (`6.55%`–`7.01%` WAPE) and achieved the sharpest intervals and lowest Winkler scores across `p50`, `p80`, and `p90` on October 2026.
+- Calibrating residual quantiles on the adjacent September 2026 calibration period (same post-Labor-Day autumn regime) eliminated the 7–11 pp seasonal-shift under-coverage observed across sparse multi-month development folds, yielding calibrated empirical coverage (`53.5%`, `83.5%`, `92.5%`). At the extreme 14-day lag, `seasonal_latest` edged out `pooled_boosted_trees` because Labor Day / early-September shift effects inside the 4-week averaging window lagged behind mid-September weekday rebound.
