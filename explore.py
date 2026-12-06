@@ -1,5 +1,4 @@
-"""Interactive and scriptable station/date forecast explorer with calibrated prediction intervals
-and strict October 2026 holdout refusal before December 2."""
+"""Station/date CLI forecast explorer for development folds only."""
 import argparse
 from datetime import date, timedelta
 import json
@@ -35,7 +34,8 @@ def build_station_date_exploration(
 
     Refuses any target_day in the October 2026 final holdout or outside declared validation folds.
     """
-    dates, _ = validate_config(config)
+    dates, folds = validate_config(config)
+    prediction_records = list(prediction_records)
     station_id = str(station_complex_id)
     allowed_stations = set(config.get("station_complex_ids") or config.get("stations") or ())
     if station_id not in allowed_stations:
@@ -48,12 +48,14 @@ def build_station_date_exploration(
 
     if target_day >= dates["holdout_start"]:
         raise ValidationError(
-            f"October 2026 final holdout date {target_day.isoformat()} is locked until December 2 evaluation"
+            f"final holdout date {target_day.isoformat()} requires the separate final evaluation"
         )
     if target_day >= dates["calibration_start"]:
         raise ValidationError(
             f"September 2026 date {target_day.isoformat()} is outside declared development folds"
         )
+    if target_day.replace(day=1) not in folds:
+        raise ValidationError("target date is outside declared development validation folds")
 
     lag = int(lag_days)
     allowed_lags = {int(x) for x in (config.get("publication_lag_days") or config.get("reporting_lags_days") or ())}
@@ -82,12 +84,18 @@ def build_station_date_exploration(
     method_rows.sort(key=lambda r: int(r["hour"]))
 
     # Verify chronology barrier on every record returned by the explorer
+    seen_hours = set()
     for r in method_rows:
-        newest_ref = r.get("newest_reference_date") or r.get("feature_newest_source_date")
-        if newest_ref is not None and str(newest_ref) > cutoff_str:
-            raise ValidationError(
-                f"chronology violation in explorer: source date {newest_ref} > cutoff {cutoff_str}"
-            )
+        hour = int(r["hour"])
+        if hour not in range(24) or hour in seen_hours:
+            raise ValidationError("selected station/day/method must have unique hours in 0..23")
+        seen_hours.add(hour)
+        for source_key in ("newest_reference_date", "feature_newest_source_date"):
+            newest_ref = r.get(source_key)
+            if newest_ref is not None and str(newest_ref) > cutoff_str:
+                raise ValidationError(
+                    f"chronology violation in explorer: source date {newest_ref} > cutoff {cutoff_str}"
+                )
 
     # Calibrate prediction intervals across past folds (folds 2..6)
     calibrated, audit_count = calibrate_past_residual_intervals(
@@ -120,7 +128,8 @@ def build_station_date_exploration(
         hr = int(r["hour"])
         actual = float(r["actual"]) if r.get("actual") is not None else None
         pred = float(r["prediction"]) if r.get("prediction") is not None else None
-        err = (actual - pred) if (actual is not None and pred is not None) else None
+        scoreable = bool(r.get("scoreable", False))
+        err = (actual - pred) if (scoreable and actual is not None and pred is not None) else None
         abs_err = abs(err) if err is not None else None
 
         if abs_err is not None and actual is not None:
@@ -143,7 +152,7 @@ def build_station_date_exploration(
                 "day_type": str(r.get("day_type", "")),
                 "hour_band": str(r.get("hour_band", "")),
                 "status": str(r.get("target_status") or r.get("status") or "observed"),
-                "scoreable": bool(r.get("scoreable", True)),
+                "scoreable": scoreable,
                 "actual": round(actual, 2) if actual is not None else None,
                 "prediction": round(pred, 2) if pred is not None else None,
                 "signed_error": round(err, 2) if err is not None else None,

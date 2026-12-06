@@ -1,4 +1,4 @@
-"""Unit tests for the interactive station/date forecast explorer and pre-Dec-2 holdout guard."""
+"""Development explorer metrics, chronology and holdout guard regressions."""
 import unittest
 
 from explore import build_station_date_exploration, load_study_config
@@ -116,6 +116,30 @@ class TestForecastExplorer(unittest.TestCase):
                 target_day_str="2025-06-07",
                 lag_days=1,
             )
+
+    def test_unscoreable_rows_are_displayed_but_excluded_from_metrics(self):
+        for row in self.records:
+            if row["target_day"] == "2025-06-07" and row["hour"] == 0:
+                row["scoreable"] = False
+                row["actual"] = 999999.0
+        report = build_station_date_exploration(self.records, self.config, "611", "2025-06-07")
+        self.assertEqual(report["daily_summary"]["scored_hours"], 23)
+        self.assertEqual(report["daily_summary"]["mae"], 10.0)
+        self.assertIsNone(report["hourly_profile"][0]["abs_error"])
+        self.assertEqual(report["daily_summary"]["interval_scored_hours"], 23)
+
+    def test_each_source_date_is_checked_even_when_other_source_is_valid(self):
+        for row in self.records:
+            if row["target_day"] == "2025-06-07":
+                row["feature_newest_source_date"] = "2025-06-06"
+        with self.assertRaises(ValidationError):
+            build_station_date_exploration(self.records, self.config, "611", "2025-06-07")
+
+    def test_duplicate_hours_and_undeclared_folds_are_rejected(self):
+        with self.assertRaises(ValidationError):
+            build_station_date_exploration(self.records + [dict(self.records[-3])], self.config, "611", "2025-06-07")
+        with self.assertRaises(ValidationError):
+            build_station_date_exploration(self.records, self.config, "611", "2025-05-07")
 
 
 if __name__ == "__main__":
