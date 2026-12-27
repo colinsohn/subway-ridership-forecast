@@ -84,7 +84,7 @@ Each audit conserved the input ridership sum. January's fare/payment pair counts
 
 Reproduce the DST probes with `ingest.py download --start 2025-03-08 --end 2025-03-11 --stations 611 602 628 --output data/raw/dst-spring-2025` and the same command for November 1–4 into `data/raw/dst-fall-2025`, then run `aggregate.py` on each. End dates are exclusive. Snapshots are not combined across revisions without recording their provenance.
 
-The predeclared development/calibration/final-period boundaries are in [EVALUATION_PLAN.md](EVALUATION_PLAN.md) and `study_config.json`. October 2026 is reserved for final evaluation; no model fitting or holdout scoring has occurred. The backtest runner implements chronological folds and both seasonal baselines with availability cutoffs.
+The predeclared development/calibration/final-period boundaries are in [EVALUATION_PLAN.md](EVALUATION_PLAN.md) and `study_config.json`. October 2026 was reserved for final evaluation and was scored once on December 4, 2026, after the declared release gate, using frozen model hyperparameters. The committed [final report](reports/holdout_october_2026.json) and [one-shot evaluation section](#one-shot-october-2026-final-holdout-evaluation) record that completed study. Development/backtest entry points still reject calibration and holdout dates; the separate `holdout.py` evaluation preserves September-only interval calibration and October-only final scoring. These results use revised MTA records and simulated reporting lags across three Manhattan hubs, not historical as-published or system-wide data.
 
 ## Chronological seasonal-baseline backtest
 
@@ -98,7 +98,7 @@ python backtest.py data/processed/development-2025-01-01-2026-09-01 \
   --output data/processed/seasonal-development
 ```
 
-The runner requires the complete declared development panel, verifies its artifact checksums and station-hour grid, and rejects input selections containing calibration or holdout dates. No calibration/holdout command is exposed. It generates the six declared month-long development folds and walks forward one issuance day at a time. Earlier validation observations may become available to later issuances when the assumed reporting delay has elapsed; observations later than each cutoff cannot enter the predictor.
+The runner requires the complete declared development panel, verifies its artifact checksums and station-hour grid, and rejects input selections containing calibration or holdout dates. `backtest.py` exposes no calibration/holdout command; the separate frozen final-evaluation entry point is `holdout.py` (documented below). It generates the six declared month-long development folds and walks forward one issuance day at a time. Earlier validation observations may become available to later issuances when the assumed reporting delay has elapsed; observations later than each cutoff cannot enter the predictor.
 
 For a target service day `T`, issuance is `T-1` and the latest available complete service day is `T-1-lag`. For example, forecasting Monday March 17, 2025 on Sunday March 16 under a seven-day publication delay gives a March 9 cutoff. The previous Monday (March 10) is unavailable, so the latest weekly reference is March 3. A reference exactly on the cutoff is allowed.
 
